@@ -563,12 +563,26 @@ void control::handleManualTask()
   }
 
   // 手動制御
-  control::shift.setManual();
-  control::fill.setManual();
-  control::dump.setManual();
-  control::oxygen.setManual();
-  control::igniter.setManual();
-  control::open.setManual();
+  if (sequence::emergencyStopSequenceIsActive)
+  {
+    // エマスト中は、手動スイッチがONでも強制的にOFFにする
+    control::shift.setManualOff();
+    control::fill.setManualOff();
+    control::dump.setManualOff();
+    control::oxygen.setManualOff();
+    control::igniter.setManualOff();
+    control::open.setManualOff();
+  }
+  else
+  {
+    control::shift.setManual();
+    control::fill.setManual();
+    control::dump.setManual();
+    control::oxygen.setManual();
+    control::igniter.setManual();
+    control::open.setManual();
+  }
+  // CLOSEとPURGEは、エマスト中も手動操作を受け付ける
   control::close.setManual();
   control::purge.setManual();
 }
@@ -782,6 +796,12 @@ void control::setEmergencyStop()
   // control::dump.setAutomaticOn();
   control::dump.setAutomaticOff(); // シークエンス開始前にDUMPをCLOSEするため
   control::dump.setManualOff();
+  control::shift.setAutomaticOff();
+  control::shift.setManualOff();
+  control::fill.setManualOff();
+  control::oxygen.setManualOff();
+  control::igniter.setManualOff();
+  control::open.setManualOff();
   control::purge.setAutomaticOn();
 }
 

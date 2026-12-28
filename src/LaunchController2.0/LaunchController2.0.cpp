@@ -1221,9 +1221,6 @@ void control::handleManualTask()
   // ================= 手動操作処理 =================
   // 各電磁弁の手動トグルスイッチの状態を読み取り、出力設定に反映させる
   // (シーケンスによってAutomaticに制御されていない場合のみ有効)
-  control::shift.setManual();
-
-  control::fill.setManual();
 
   // FILLのみリミットスイッチによる安全ゲートで制限しようと思ったが，
   // FILL弁からN2OをDUMPしたいときに不都合なためコメントアウト
@@ -1252,10 +1249,26 @@ void control::handleManualTask()
   // }
   ///////////////////////////////////////////////////////////////////////////
 
-  control::dump.setManual();
-  control::oxygen.setManual();
-  control::igniter.setManual();
-  control::open.setManual();
+  if (sequence::emergencyStopSequenceIsActive)
+  {
+    // エマスト中は、手動スイッチがONでも強制的にOFFにする
+    control::shift.setManualOff();
+    control::fill.setManualOff();
+    control::dump.setManualOff();
+    control::oxygen.setManualOff();
+    control::igniter.setManualOff();
+    control::open.setManualOff();
+  }
+  else
+  {
+    control::shift.setManual();
+    control::fill.setManual();
+    control::dump.setManual();
+    control::oxygen.setManual();
+    control::igniter.setManual();
+    control::open.setManual();
+  }
+  // CLOSEとPURGEは、エマスト中も手動操作を受け付ける
   control::close.setManual();
   control::purge.setManual();
 }
@@ -1512,9 +1525,14 @@ void control::setEmergencyStop()
   control::close.setAutomaticOn();
 
   // DUMPを開放(CLOSE)してタンク内の圧力を抜く
-  // control::dump.setAutomaticOn();
-  control::dump.setAutomaticOff(); // ※シークエンス開始前にDUMPをCLOSEするための処理
   control::dump.setManualOff();
+  control::dump.setAutomaticOff(); // ※シークエンス開始前にDUMPをCLOSEするための処理
+  control::shift.setAutomaticOff();
+  control::shift.setManualOff();
+  control::fill.setManualOff();
+  control::oxygen.setManualOff();
+  control::igniter.setManualOff();
+  control::open.setManualOff();
 
   // パージをONにして消化する
   control::purge.setAutomaticOn();
