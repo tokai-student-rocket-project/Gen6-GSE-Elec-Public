@@ -30,6 +30,9 @@ fp-info-cache
 # KiCad ローカル設定ファイル
 *.kicad_prl
 
+# KiCad ロックファイル
+*.lck
+
 # KiCad オートセーブファイル
 _autosave-*
 *auto_saved_files*
