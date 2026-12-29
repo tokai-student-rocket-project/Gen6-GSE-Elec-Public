@@ -19,6 +19,13 @@ Tokai Student Rocket Project が，基板，ソフトウェアともに開発し
 - **持ち運びやすい**：従来の大型電源をやめてバッテリー駆動にし，小型軽量化しました．射場での運用が楽になります．
 - **扱いやすい開発環境**：Arduino で記述し，機能ごとにモジュールに分けています．PlatformIO が外部ライブラリを自動で用意します．
 
+## 基板
+| ランチコントローラー 2.0 | サテライトコントローラー 2.0 |
+|---|---|
+| [![ランチコントローラー 2.0 基板の3Dモデル](./KiCad/LaunchController2.0/LaunchController2.0.png)](./KiCad/LaunchController2.0/) | [![サテライトコントローラー 2.0 基板の3Dモデル](./KiCad/SatelliteController2.0/SatelliteController2.0.png)](./KiCad/SatelliteController2.0/) |
+
+KiCad で作成した3Dモデルです (Build-2, 2026年8月)．部品の色や形は実物と異なる場合があります．画像をクリックすると基板データのフォルダが開きます．
+
 ## バージョン履歴
 | バージョン | 主な特徴・追加機能 | ソースファイル | PlatformIO 環境名 |
 |---|---|---|---|
